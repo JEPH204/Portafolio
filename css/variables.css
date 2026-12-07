@@ -1,0 +1,61 @@
+/* Variables globales de color, tipografia y medidas */
+:root {
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --container-max: 1120px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Modo Oscuro (MO): acento predominante Electric Indigo #6C34E0 */
+  --accent-primary: #6c34e0;
+  --accent-hover: #7d49eb;
+  --accent-soft: rgba(108, 52, 224, 0.16);
+  --status-green: #2ecc71;
+
+  --surface-a: #0e101a;
+  --surface-b: #141726;
+  --card-bg: #181c2e;
+  --card-bg-hover: #1e2338;
+  --border-subtle: #343a49;
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  --text-primary: #ffffff;
+  --text-secondary: #a9aebd;
+  --text-muted: #64748b;
+
+  --dock-bg: rgba(28, 33, 48, 0.84);
+  --dock-border: #343a49;
+
+  --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.28);
+  --shadow-dock: 0 14px 34px rgba(0, 0, 0, 0.4);
+}
+
+/* Modo Claro (MC): acento predominante Verde #2ECC71 y paleta MC de Figma */
+[data-theme="light"] {
+  --accent-primary: #2ecc71;
+  --accent-hover: #25b060;
+  --accent-soft: rgba(46, 204, 113, 0.14);
+  --status-green: #2ecc71;
+
+  /* Dos tonos sutiles en modo claro para evitar un blanco plano */
+  --surface-a: #fbfbfd;
+  --surface-b: #f3f5fa;
+  --card-bg: #ffffff;
+  --card-bg-hover: #f1f2f7;
+  --border-subtle: #e2e4eb;
+  --border-strong: #cfd4e0;
+
+  --text-primary: #101420;
+  --text-secondary: #626879;
+  --text-muted: #636978;
+
+  --dock-bg: rgba(255, 255, 255, 0.88);
+  --dock-border: #e2e4eb;
+
+  --shadow-card: 0 10px 25px rgba(16, 20, 32, 0.06);
+  --shadow-dock: 0 12px 28px rgba(16, 20, 32, 0.1);
+}
