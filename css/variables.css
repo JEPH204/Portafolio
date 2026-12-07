@@ -1,61 +1,66 @@
-/* Variables globales de color, tipografia y medidas */
+/* ===== Variables globales: fuentes, medidas y colores de cada modo ===== */
 :root {
-  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  /* Tipografía */
+  --font-display: "Chakra Petch", "Arial Narrow", sans-serif; /* títulos y etiquetas */
+  --font-body: "Barlow", system-ui, sans-serif;               /* texto de lectura */
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;     /* datos técnicos */
 
-  --container-max: 1120px;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
-  --radius-pill: 999px;
+  /* Medidas */
+  --container: 1200px;   /* ancho máximo del contenido */
+  --cut: 16px;           /* tamaño de las esquinas cortadas grandes */
+  --cut-sm: 10px;        /* esquinas cortadas de botones */
+  --section-pad: 6rem;   /* espacio vertical de cada sección */
 
-  /* Modo Oscuro (MO): acento predominante Electric Indigo #6C34E0 */
-  --accent-primary: #6c34e0;
-  --accent-hover: #7d49eb;
-  --accent-soft: rgba(108, 52, 224, 0.16);
-  --status-green: #2ecc71;
+  /* Modo oscuro (predeterminado) */
+  --bg: #0a0c10;              /* fondo principal */
+  --bg-alt: #0d1015;          /* fondo de secciones alternas */
+  --panel: #11151b;           /* tarjetas */
+  --panel-2: #1a202a;         /* botones secundarios, dock */
+  --border: #263040;          /* líneas y bordes */
+  --text: #e4f2f1;            /* texto principal (no blanco puro) */
+  --text-soft: #8fa3a8;       /* texto secundario */
+  --accent: #3df2dc;          /* cian: lo principal y las soluciones */
+  --signal: #ff3b5c;          /* rojo: problemas y llamada a la acción */
+  --highlight: #f2e94e;       /* amarillo: resaltado del rol */
+  --on-highlight: #0a0c10;    /* texto sobre el resaltado */
+  --btn-bg: #3df2dc;          /* botón principal */
+  --btn-text: #04211d;
+  --cta-bg: #ff3b5c;          /* botón de contacto */
+  --cta-text: #2b0710;
+  --frame-accent: #3df2dc;    /* borde del marco del retrato */
+  --tag-text: #f2e94e;        /* etiqueta "dónde lo usé" */
+  --tag-bg: rgba(242, 233, 78, 0.1);
+  --theme-icon: #f2e94e;      /* color de la luna/sol */
 
-  --surface-a: #0e101a;
-  --surface-b: #141726;
-  --card-bg: #181c2e;
-  --card-bg-hover: #1e2338;
-  --border-subtle: #343a49;
-  --border-strong: rgba(255, 255, 255, 0.2);
-
-  --text-primary: #ffffff;
-  --text-secondary: #a9aebd;
-  --text-muted: #64748b;
-
-  --dock-bg: rgba(28, 33, 48, 0.84);
-  --dock-border: #343a49;
-
-  --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.28);
-  --shadow-dock: 0 14px 34px rgba(0, 0, 0, 0.4);
+  /* Animación de entrada: siempre oscura, en ambos modos */
+  --boot-bg: #0a0c10;
+  --boot-text: #e4f2f1;
+  --boot-soft: #8fa3a8;
+  --boot-off: #263040;
+  --boot-on: #3df2dc;
+  --boot-warn: #f2e94e;
 }
 
-/* Modo Claro (MC): acento predominante Verde #2ECC71 y paleta MC de Figma */
+/* Modo claro: hueso y tinta, magenta para problemas, cian profundo para soluciones.
+   Todos los textos cumplen contraste WCAG AA (4,5:1 o más). */
 [data-theme="light"] {
-  --accent-primary: #2ecc71;
-  --accent-hover: #25b060;
-  --accent-soft: rgba(46, 204, 113, 0.14);
-  --status-green: #2ecc71;
-
-  /* Dos tonos sutiles en modo claro para evitar un blanco plano */
-  --surface-a: #fbfbfd;
-  --surface-b: #f3f5fa;
-  --card-bg: #ffffff;
-  --card-bg-hover: #f1f2f7;
-  --border-subtle: #e2e4eb;
-  --border-strong: #cfd4e0;
-
-  --text-primary: #101420;
-  --text-secondary: #626879;
-  --text-muted: #636978;
-
-  --dock-bg: rgba(255, 255, 255, 0.88);
-  --dock-border: #e2e4eb;
-
-  --shadow-card: 0 10px 25px rgba(16, 20, 32, 0.06);
-  --shadow-dock: 0 12px 28px rgba(16, 20, 32, 0.1);
+  --bg: #efece6;
+  --bg-alt: #e7e3db;
+  --panel: #f9f8f5;
+  --panel-2: #dedad1;
+  --border: #cbc4b7;
+  --text: #121318;
+  --text-soft: #4b4f59;
+  --accent: #006a80;
+  --signal: #b3124f;
+  --highlight: #121318;       /* el resaltado pasa a bloque de tinta… */
+  --on-highlight: #3df2dc;    /* …con texto neón */
+  --btn-bg: #121318;          /* botones de tinta con texto cian neón */
+  --btn-text: #3df2dc;
+  --cta-bg: #b3124f;
+  --cta-text: #ffffff;
+  --frame-accent: #121318;
+  --tag-text: #b3124f;
+  --tag-bg: rgba(179, 18, 79, 0.08);
+  --theme-icon: #b3124f;
 }

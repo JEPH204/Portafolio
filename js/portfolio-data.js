@@ -1,71 +1,85 @@
-// Datos centrales del portafolio para proyectos y habilidades
+// ===== Datos del portafolio =====
+// Para agregar un proyecto o una habilidad, copia un objeto y cambia los valores.
+// main.js lee estas dos constantes y genera las tarjetas.
 
 const PORTFOLIO_PROJECTS = [
   {
-    id: "parchegol",
-    tag: "FULL-STACK · RESERVA DE CANCHAS",
+    tag: "Reservas · Full-Stack",          // categoría corta que va arriba del título
+    status: "done",                        // "done" = Cerrado, "wip" = En curso
     title: "ParcheGol",
-    subtitle: "Reserva y gestión de canchas sintéticas.",
-    description:
-      "Plataforma web para reservar canchas evitando cruces de horario, con autenticación de usuarios, panel administrativo y persistencia en PostgreSQL.",
+    subtitle: "Que dos equipos no lleguen a la misma cancha a la misma hora.",
+    problem:
+      "Muchas canchas manejan las reservas por chat y cuaderno, y un cruce de horario es un cliente molesto y una hora perdida.",
+    solution:
+      "El jugador ve qué horas están libres y reserva con su cuenta. El sistema rechaza choques y el dueño gestiona la agenda desde un panel.",
     tech: ["Java", "Spring Boot", "PostgreSQL", "JavaScript", "Bootstrap 5"],
     image: "assets/images/projects/parchegol.jpg",
-    demoUrl: "#",
-    repoUrl: "https://github.com/JEPH204"
+    demoUrl: "",                           // vacío = no se muestra el botón "Ver demo"
+    repoUrl: "https://github.com/JEPH204",  // TODO: enlace directo al repositorio
+    featured: true                         // true = tarjeta grande con imagen
   },
   {
-    id: "tareas",
-    tag: "FRONTEND · GESTIÓN DE TAREAS",
-    title: "Administrador de Tareas",
-    subtitle: "Gestión diaria con calendario y persistencia local.",
-    description:
-      "Aplicación web para organizar pendientes por fecha con vista de calendario, alertas de confirmación y almacenamiento persistente en el navegador mediante LocalStorage.",
-    tech: ["HTML5", "CSS3", "JavaScript", "LocalStorage"],
+    tag: "Productividad · Frontend",
+    status: "done",
+    title: "Administrador de tareas",
+    subtitle: "Una agenda que no se borra al cerrar la pestaña.",
+    problem:
+      "Una lista suelta de pendientes no dice qué toca hoy ni qué se vence mañana, y es fácil borrar algo por error.",
+    solution:
+      "Organiza las tareas por fecha en un calendario, pide confirmación antes de eliminar y guarda todo en el navegador, sin cuenta ni servidor.",
+    tech: ["HTML", "CSS", "JavaScript", "LocalStorage"],
     image: "assets/images/projects/tareas.jpg",
-    demoUrl: "#",
-    repoUrl: "https://github.com/JEPH204"
+    demoUrl: "",
+    repoUrl: "https://github.com/JEPH204",
+    featured: false
+  },
+  {
+    tag: "Marca personal · Frontend",
+    status: "wip",
+    title: "Este portafolio",
+    subtitle: "Hecho a mano, sin plantillas ni frameworks.",
+    problem: "",                           // vacío = la tarjeta muestra solo la solución
+    solution:
+      "HTML, CSS y JavaScript puros, con los datos separados de la vista, modo claro y oscuro con variables y un menú que marca la sección activa.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: "",
+    demoUrl: "",
+    repoUrl: "https://github.com/JEPH204/Portafolio",
+    featured: false
   }
 ];
 
-// Categorias de habilidades con icono de Bootstrap y porcentaje interno para el ancho visual
+// Habilidades por categoría: qué hice con cada tecnología (use) y dónde (where)
 const PORTFOLIO_SKILLS = [
   {
     category: "Front-End",
-    icon: "bi-window-sidebar",
-    description: "Interfaces accesibles, claras y adaptables.",
     items: [
-      { name: "HTML5 & CSS3", level: 85 },
-      { name: "JavaScript (ES6+)", level: 78 },
-      { name: "Bootstrap 5", level: 80 }
+      { name: "HTML5 & CSS3", use: "Maquetación responsive con Grid y Flexbox, sin plantillas.", where: "Este portafolio" },
+      { name: "JavaScript (ES6+)", use: "Lógica del calendario, validaciones y guardado en LocalStorage.", where: "Tareas" },
+      { name: "Bootstrap 5", use: "Panel administrativo y formularios de reserva.", where: "ParcheGol" }
     ]
   },
   {
     category: "Back-End",
-    icon: "bi-server",
-    description: "La lógica detrás de la experiencia.",
     items: [
-      { name: "Java", level: 75 },
-      { name: "Spring Boot", level: 70 },
-      { name: "Node.js", level: 65 }
+      { name: "Java", use: "Entidades y reglas de negocio con programación orientada a objetos.", where: "ParcheGol" },
+      { name: "Spring Boot", use: "Autenticación de usuarios y validación que impide reservas cruzadas.", where: "ParcheGol" },
+      { name: "Node.js", use: "Servidores y APIs REST sencillas en ejercicios prácticos.", where: "Bootcamp" } // TODO: verifica
     ]
   },
   {
-    category: "Bases de Datos",
-    icon: "bi-database",
-    description: "Datos organizados, decisiones con contexto.",
+    category: "Bases de datos",
     items: [
-      { name: "PostgreSQL", level: 75 },
-      { name: "Modelado Relacional & SQL", level: 78 }
+      { name: "PostgreSQL", use: "Persistencia de usuarios, canchas y reservas.", where: "ParcheGol" },
+      { name: "Modelado relacional & SQL", use: "Diseño de tablas y consultas de disponibilidad por horario.", where: "ParcheGol" }
     ]
   },
   {
     category: "Herramientas & IA",
-    icon: "bi-cpu",
-    description: "Un flujo de trabajo para experimentar mejor.",
     items: [
-      { name: "Git & GitHub", level: 82 },
-      { name: "Scrum & Metodologías Ágiles", level: 80 },
-      { name: "IA aplicada al desarrollo", level: 85 }
+      { name: "Git & GitHub", use: "Control de versiones y repositorio público de cada proyecto.", where: "Todos" },
+      { name: "Scrum", use: "Trabajo por sprints con tablero de tareas en equipo.", where: "Bootcamp" },            // TODO: verifica
+      { name: "IA aplicada al desarrollo", use: "Asistentes para depurar y comparar soluciones; reviso lo que entra al código.", where: "Todos" } // TODO: verifica
     ]
   }
 ];

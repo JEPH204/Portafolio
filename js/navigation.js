@@ -1,23 +1,28 @@
-// Resalta la seccion activa en el dock con efecto glass sin modificar su tamano
+// ===== Menú inferior: marca la sección visible =====
 
 document.addEventListener("DOMContentLoaded", () => {
-  const navLinks = document.querySelectorAll(".dock-link");
-  const sections = document.querySelectorAll("section[id]");
+  const links = document.querySelectorAll(".dock__link");
+  const sections = document.querySelectorAll("main section[id]");
+  if (!links.length || !sections.length) return;
 
-  if (!navLinks.length || !sections.length) return;
+  // Activa el enlace cuyo href coincide con el id de la sección
+  function setActive(id) {
+    links.forEach((link) => {
+      const isActive = link.getAttribute("href") === `#${id}`;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) link.setAttribute("aria-current", "true"); // para lectores de pantalla
+      else link.removeAttribute("aria-current");
+    });
+  }
 
-  // Marca el enlace correspondiente a la seccion visible en pantalla
+  // Observa qué sección ocupa la franja central de la pantalla
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const id = entry.target.getAttribute("id");
-        navLinks.forEach((link) => {
-          link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
-        });
+        if (entry.isIntersecting) setActive(entry.target.id);
       });
     },
-    { rootMargin: "-35% 0px -45% 0px" }
+    { rootMargin: "-40% 0px -55% 0px" } // franja angosta en el centro de la pantalla
   );
 
   sections.forEach((section) => observer.observe(section));

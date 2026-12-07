@@ -1,4 +1,4 @@
-/* Base tipografica, superficies y encabezados de seccion */
+/* ===== Base: reinicio, tipografía general y piezas compartidas ===== */
 *,
 *::before,
 *::after {
@@ -9,122 +9,140 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-bottom: 5.5rem;
-  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: var(--font-sans);
-  background-color: var(--surface-a);
-  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
   line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
   overflow-x: hidden;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-h1, h2, h3,
-.hero-title,
-.section-title,
-.contact-title {
-  font-family: var(--font-display);
+/* Mientras corre la animación de entrada no se puede hacer scroll */
+body.is-booting {
+  overflow: hidden;
 }
 
 img {
-  max-width: 100%;
   display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
 }
 
 button,
 input,
 textarea {
-  font-family: inherit;
+  font: inherit;
   color: inherit;
 }
 
+/* Foco visible para navegar con teclado */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Títulos: Chakra Petch en mayúsculas */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+}
+
+/* Contenedor centrado con ancho máximo */
 .container {
   width: 100%;
-  max-width: var(--container-max);
+  max-width: var(--container);
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 2.5rem;
 }
 
-.section-surface-a {
-  background-color: var(--surface-a);
-  transition: background-color 0.25s ease;
+/* Secciones: espacio vertical y línea divisoria */
+.section {
+  padding: var(--section-pad) 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.section-surface-b {
-  background-color: var(--surface-b);
-  transition: background-color 0.25s ease;
+.section--alt {
+  background-color: var(--bg-alt);
 }
 
-.eyebrow,
-.eyebrow-muted,
-.eyebrow-accent {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-}
-
-.eyebrow {
-  font-size: 0.82rem;
-  letter-spacing: 0.11em;
-  color: var(--accent-hover);
-  margin-bottom: 0.65rem;
-}
-
-[data-theme="light"] .eyebrow {
-  color: var(--accent-primary);
-}
-
-.eyebrow-muted {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-}
-
-.eyebrow-accent {
-  display: block;
-  font-size: 0.8rem;
-  color: var(--accent-hover);
-  margin-top: 1.5rem;
-}
-
-[data-theme="light"] .eyebrow-accent {
-  color: var(--accent-primary);
-}
-
-.section-header {
+/* Encabezado de sección: número + título + línea */
+.section-head {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 2rem;
-  margin-bottom: 3rem;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
 }
 
-.section-header--compact {
-  align-items: center;
-  margin-bottom: 1.5rem;
+.section-head__num {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--accent);
 }
 
-.section-title {
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+.section-head__title {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.section-head__line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--border);
 }
 
 .section-lead {
-  max-width: 420px;
-  color: var(--text-secondary);
-  font-size: 0.96rem;
+  max-width: 640px;
+  margin-bottom: 2.25rem;
+  font-size: 1.06rem;
+  color: var(--text-soft);
 }
 
-@media (max-width: 768px) {
-  .section-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-    margin-bottom: 2rem;
+/* Utilidades de color */
+.text-accent {
+  color: var(--accent);
+}
+
+/* Resaltado tipo marcador (rol en el hero) */
+.marker {
+  padding: 0.2rem 0.6rem;
+  background-color: var(--highlight);
+  color: var(--on-highlight);
+}
+
+/* Enlace de acción con color de acento */
+.link-accent {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.link-accent:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Respeta la preferencia de menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
   }
 }

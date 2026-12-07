@@ -2,259 +2,232 @@
 <html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Juan Perdomo - Portafolio</title>
+  <!-- viewport-fit=cover: permite respetar la zona segura del iPhone (barra inferior) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Juan Perdomo · Desarrollador Full-Stack</title>
+  <!-- Descripción que muestran Google y LinkedIn al compartir el enlace -->
+  <meta name="description" content="Juan Perdomo, ingeniero de sistemas y desarrollador Full-Stack en Bogotá. Proyectos, habilidades y contacto." />
 
+  <!-- Aplica el tema guardado ANTES de pintar la página, para evitar el parpadeo oscuro→claro -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved) document.documentElement.setAttribute("data-theme", saved);
+      } catch (e) { /* si el navegador bloquea localStorage, queda el modo oscuro */ }
+    })();
+  </script>
+
+  <!-- Fuentes: Chakra Petch (títulos), Barlow (texto), JetBrains Mono (datos técnicos y loader) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
 
+  <!-- Estilos propios, del más general al más específico -->
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/sections.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 </head>
 <body>
 
+  <!-- ANIMACION DE ENTRADA -->
+  <div id="boot-loader" class="boot-loader" aria-hidden="true">
+    <div class="boot-loader__panel">
+      <div id="boot-lines" class="boot-loader__lines"></div>
+      <!-- Barra segmentada: main.js crea los 16 segmentos -->
+      <div id="boot-segments" class="boot-loader__segments"></div>
+      <p id="boot-ok" class="boot-loader__ok">Acceso concedido</p>
+      <p id="boot-name" class="boot-loader__name"></p>
+    </div>
+    <button type="button" id="boot-skip" class="boot-loader__skip">Saltar [Esc]</button>
+  </div>
+
+  <!-- ===== ENCABEZADO: firma y estado ===== -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#hero" class="brand-signature" aria-label="Inicio">
-        <span class="brand-monogram" aria-hidden="true">JP</span>
-        <span class="brand-mark">Juan Perdomo</span>
+      <a href="#inicio" class="brand" aria-label="Juan Perdomo, ir al inicio">
+        <span class="brand__diamond" aria-hidden="true"></span>
+        <span class="brand__name">JP<span class="brand__slash">//</span>Perdomo</span>
       </a>
-      <span class="status-pill">ABIERTO A CONVERSAR</span>
+      <!-- El texto largo se oculta en móvil con CSS (.status-tag__extra) -->
+      <span class="status-tag">Disponible para contrato<span class="status-tag__extra"> · junior Full-Stack</span></span>
     </div>
   </header>
 
-  <main id="hero">
+  <main>
 
-    <section class="hero-section section-surface-a">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <p class="eyebrow">DESARROLLO FULL-STACK · IA APLICADA</p>
-          <h1 class="hero-title">Ideas en código, realidades en progreso</h1>
-          <p class="hero-subtitle">
-            Construyo experiencias digitales con intención, curiosidad y una nueva forma de crear con IA.
+    <!-- ===== 00 · INICIO (hero) ===== -->
+    <section id="inicio" class="hero section">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="hero__id">ID JP-204 · BOGOTÁ 4.71°N 74.07°W · INGENIERÍA DE SISTEMAS</p>
+          <h1 class="hero__title">Juan<br /><span class="text-accent">Perdomo</span></h1>
+          <p class="hero__role"><span class="marker">Desarrollador Full-Stack · enfoque backend</span></p>
+          <p class="hero__text">
+            Construyo sistemas que resuelven problemas concretos: reservas que no se cruzan,
+            agendas que no se pierden. Abajo están los contratos que he cerrado y con qué los construí.
           </p>
-          <a href="#projects" class="scroll-hint">↓ SIGUE EXPLORANDO</a>
-        </div>
-
-        <div class="hero-media">
-          <div class="hero-avatar-frame">
-            <img src="assets/images/hero-avatar.jpg" alt="Retrato de Juan Perdomo" class="hero-avatar" />
+          <div class="hero__actions">
+            <a href="#contratos" class="btn btn--primary">Ver Proyectos ›</a>
+            <a href="assets/docs/CV_Juan_Perdomo.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Descargar CV</a>
           </div>
-          <span class="caption-label">BOGOTÁ · INGENIERÍA DE SISTEMAS & FULL-STACK</span>
-        </div>
-      </div>
-    </section>
-
-    <nav id="floating-dock" class="floating-dock" aria-label="Navegación principal">
-      <a href="#hero" class="dock-link" aria-label="Volver al inicio" title="Inicio">
-        <i class="bi bi-house" aria-hidden="true"></i>
-      </a>
-      <a href="#about" class="dock-link">
-        <i class="bi bi-person" aria-hidden="true"></i>
-        <span>About</span>
-      </a>
-      <a href="#skills" class="dock-link">
-        <i class="bi bi-terminal" aria-hidden="true"></i>
-        <span>Skills</span>
-      </a>
-
-      <button
-        type="button"
-        id="theme-toggle"
-        class="dock-theme-btn"
-        aria-label="Cambiar entre modo oscuro y modo claro"
-      >
-        <span id="theme-icon">☾</span>
-      </button>
-
-      <a href="#projects" class="dock-link">
-        <i class="bi bi-code-square" aria-hidden="true"></i>
-        <span>Projects</span>
-      </a>
-      <a href="#contact" class="dock-link">
-        <i class="bi bi-envelope" aria-hidden="true"></i>
-        <span>Contact</span>
-      </a>
-    </nav>
-
-    <section id="projects" class="projects-section section-surface-b">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">01 / PROYECTOS SELECCIONADOS</p>
-            <h2 class="section-title">Proyectos</h2>
-          </div>
-          <p class="section-lead">
-            De la idea al código. Proyectos desarrollados durante mi formación Full-Stack para resolver problemas reales.
-          </p>
         </div>
 
-        <div id="projects-grid" class="projects-grid"></div>
-      </div>
-    </section>
-
-    <section id="about" class="about-section section-surface-a">
-      <div class="container">
-        <div class="section-header section-header--compact">
-          <p class="eyebrow">02 / SOBRE MÍ</p>
-          <span class="eyebrow-muted">SIEMPRE EN MODO APRENDIZAJE</span>
-        </div>
-
-        <div class="about-layout">
-          <div class="about-headline">
-            <h2 class="section-title">La curiosidad se convirtió en código.</h2>
-            <span class="badge-pill">APRENDER HACIENDO, SIEMPRE.</span>
-
-            <div class="about-actions" aria-label="Hoja de vida y perfiles profesionales">
-              <a href="assets/docs/CV_Juan_Perdomo.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
-                <i class="bi bi-file-earmark-person" aria-hidden="true"></i>
-                <span>Ver CV</span>
-              </a>
-              <a href="https://github.com/JEPH204" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">
-                <i class="bi bi-github" aria-hidden="true"></i>
-                <span>GitHub</span>
-              </a>
-              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">
-                <i class="bi bi-linkedin" aria-hidden="true"></i>
-                <span>LinkedIn</span>
-              </a>
+        <!-- Retrato: marco cortado + esquinas de visor + nota de transparencia -->
+        <div class="hero__portrait">
+          <!-- .frame pinta el borde con esquinas cortadas; .frame__inner contiene la foto -->
+          <figure class="hero__media frame">
+            <div class="frame__inner">
+              <!-- width/height evitan que la página "salte" mientras carga la imagen.
+                   Ojo: GitHub Pages distingue mayúsculas, el nombre debe coincidir exacto -->
+              <img src="assets/images/Yo.jpg" alt="Retrato de Juan Perdomo con estilo cyberpunk" class="hero__avatar" width="720" height="900" />
+              <span class="frame__label">Operador</span>
+              <span class="hud-corner hud-corner--top" aria-hidden="true"></span>
+              <span class="hud-corner hud-corner--bottom" aria-hidden="true"></span>
+              <span class="frame__status">STATUS: ONLINE<span class="cursor" aria-hidden="true"></span></span>
             </div>
-          </div>
-
-          <div class="about-body">
-            <p>
-              Ingeniero de Sistemas y desarrollador Full-Stack en formación, enfocado en crear soluciones web claras, funcionales y bien estructuradas. Me mueve entender cómo funcionan los sistemas por dentro y transformar ideas en productos reales mediante práctica constante.
-            </p>
-
-            <div class="about-tags">
-              <span class="tag-item">Bootcamp</span>
-              <span class="tag-item">Desarrollo Full-Stack</span>
-              <span class="tag-item">IA Aplicada</span>
-            </div>
-          </div>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section id="skills" class="skills-section section-surface-b">
+    <!-- ===== 01 · CONTRATOS (proyectos) =====
+         Las tarjetas las genera main.js con los datos de portfolio-data.js -->
+    <section id="contratos" class="section section--alt">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">03 / MI CAJA DE HERRAMIENTAS</p>
-            <h2 class="section-title">Habilidades</h2>
+        <div class="section-head">
+          <span class="section-head__num">01</span>
+          <h2 class="section-head__title">Proyectos completados</h2>
+          <span class="section-head__line" aria-hidden="true"></span>
+        </div>
+        <p class="section-lead">Proyectos de Full-Stack, contados por el problema que resuelven y para quién.</p>
+
+        <div id="projects-grid" class="projects"></div>
+      </div>
+    </section>
+
+    <!-- ===== 02 · EXPEDIENTE (sobre mí) ===== -->
+    <section id="expediente" class="section">
+      <div class="container about__grid">
+        <div>
+          <div class="section-head">
+            <span class="section-head__num">02</span>
+            <h2 class="section-head__title">Expediente</h2>
           </div>
-          <p class="section-lead">
-            Un stack que crece con cada proyecto. Tecnología con propósito, no solo una lista de nombres.
-          </p>
+          <!-- Lista de datos tipo ficha: <dt> etiqueta, <dd> valor -->
+          <dl class="dossier">
+            <div><dt>Clase</dt><dd>Ingeniero de Sistemas</dd></div>
+            <div><dt>Origen</dt><dd>Bogotá, Colombia</dd></div>
+            <div><dt>Formación</dt><dd>Bootcamp Full-Stack · IA aplicada</dd></div>
+            <div><dt>Busca</dt><dd>Rol junior Backend / Full-Stack</dd></div>
+            <div><dt>Offline</dt><dd>Videojuegos</dd></div>
+          </dl>
         </div>
 
-        <div id="skills-container" class="skills-grid"></div>
-
-        <div class="skills-footnote">
-          <span>ENFOQUE PRÁCTICO Y APRENDIZAJE CONTINUO</span>
-          <span>STACK EN EVOLUCIÓN CONSTANTE</span>
+        <div class="about__body">
+          <p class="about__intro">
+            Me gusta entender cómo funcionan los sistemas por dentro: qué pasa con un dato desde que
+            alguien llena un formulario hasta que queda guardado, y qué puede salir mal en el camino.
+          </p>
+          <!-- TODO: completa este párrafo con tu experiencia real -->
+          <p class="about__text">
+            Por eso me inclino hacia el backend: modelar la base de datos, escribir las reglas que evitan
+            errores como una reserva duplicada y dejar el código claro para quien venga después.
+          </p>
+          <div class="about__actions">
+            <a href="assets/docs/CV_Juan_Perdomo.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Ver CV</a>
+            <a href="https://github.com/JEPH204" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">GitHub ↗</a>
+            <!-- TODO: reemplaza por la URL de tu perfil de LinkedIn -->
+            <a href="https://www.linkedin.com/in/TU-PERFIL" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">LinkedIn ↗</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="contact-section section-surface-a">
-      <div class="container contact-grid">
-        <div class="contact-info">
-          <p class="eyebrow">04 / CONTACTO</p>
-          <h2 class="contact-title">¿Conversamos sobre tu equipo o proyecto?</h2>
-          <p class="section-lead">
-            Abierto a oportunidades junior en desarrollo Full-Stack o Backend, colaboraciones y retos técnicos donde pueda aportar y seguir creciendo.
-          </p>
-          <span class="eyebrow-accent">HAGAMOS ESPACIO PARA LA PRÓXIMA IDEA.</span>
-          <a href="mailto:hola@portfolio.example" class="contact-email">
-            hola@portfolio.example
-          </a>
+    <!-- ===== 03 · IMPLANTES (habilidades) =====
+         Las tarjetas por categoría las genera main.js -->
+    <section id="implantes" class="section section--alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-head__num">03</span>
+          <h2 class="section-head__title">Implantes instalados</h2>
+          <span class="section-head__line" aria-hidden="true"></span>
+        </div>
+        <p class="section-lead">Cada tecnología con lo que hice con ella y dónde. Sin porcentajes: el código está en GitHub.</p>
+
+        <div id="skills-container" class="skills"></div>
+      </div>
+    </section>
+
+    <!-- ===== 04 · CANAL (contacto) ===== -->
+    <section id="canal" class="section">
+      <div class="container contact__grid">
+        <div>
+          <p class="contact__kicker">04 // CANAL ABIERTO</p>
+          <h2 class="contact__title">¿Tienes un trabajo para mí?</h2>
+          <p class="section-lead">Busco un equipo donde construir backend en serio. Respondo en menos de dos días.</p>
+          <!-- TODO: pon tu correo real en el href y en el texto -->
+          <a href="mailto:tu-correo@dominio.com" class="contact__email">tu-correo@dominio.com</a>
         </div>
 
-        <div class="contact-card">
-          <div class="contact-card-header">
-            <h3>Cuéntame qué tienes en mente.</h3>
-            <i class="bi bi-chat-dots" aria-hidden="true"></i>
-          </div>
-
-          <form id="contact-form" class="contact-form">
+        <!-- action: endpoint de Formspree (crea tu formulario gratis en formspree.io y pega tu ID).
+             main.js lo envía sin recargar la página y muestra el resultado en #form-status -->
+        <form id="contact-form" class="contact__form frame" action="https://formspree.io/f/TU_ID" method="POST">
+          <div class="frame__inner contact__fields">
             <div class="form-row">
-              <div class="form-field">
-                <label for="name">Nombre</label>
-                <input type="text" id="name" name="name" placeholder="¿Cómo te llamas?" required />
-              </div>
-
-              <div class="form-field">
-                <label for="email">Correo electrónico</label>
-                <input type="email" id="email" name="email" placeholder="tu@correo.com" required />
-              </div>
+              <label class="field">
+                <span class="field__label">Nombre</span>
+                <input type="text" name="nombre" placeholder="María Gómez" autocomplete="name" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Correo</span>
+                <input type="email" name="correo" placeholder="maria@empresa.com" autocomplete="email" required />
+              </label>
             </div>
-
-            <div class="form-field">
-              <label for="subject">¿De qué hablamos?</label>
-              <input type="text" id="subject" name="subject" placeholder="Vacante junior, proyecto o consulta..." required />
-            </div>
-
-            <div class="form-field">
-              <label for="message">Mensaje</label>
-              <textarea id="message" name="message" rows="4" placeholder="Cuéntame un poco sobre la oportunidad o lo que te gustaría crear." required></textarea>
-            </div>
-
-            <label class="form-checkbox">
-              <input type="checkbox" id="consent" name="consent" required />
-              <span>Acepto que se use mi correo para responder a este mensaje</span>
+            <label class="field">
+              <span class="field__label">Mensaje</span>
+              <textarea name="mensaje" rows="4" placeholder="Tenemos una vacante junior backend…" required></textarea>
             </label>
-
-            <button type="submit" class="btn-primary">
-              <i class="bi bi-send" aria-hidden="true"></i>
-              <span>Enviar mensaje</span>
-            </button>
-
+            <button type="submit" class="btn btn--cta">Abrir canal ›</button>
+            <!-- aria-live: los lectores de pantalla anuncian el resultado del envío -->
             <p id="form-status" class="form-status" aria-live="polite"></p>
-          </form>
-        </div>
+          </div>
+        </form>
       </div>
     </section>
 
   </main>
 
-  <footer class="site-footer section-surface-a">
+  <!-- ===== PIE ===== -->
+  <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Diseñado con intención. Construido con curiosidad.</span>
-      <span>FULL-STACK & IA APLICADA · EN EVOLUCIÓN</span>
-      <a href="#hero" class="back-to-top">Volver arriba ↑</a>
+      <span>JP//PERDOMO · Bogotá · 2026</span>
+      <a href="#inicio" class="footer-top">Volver arriba ↑</a>
     </div>
   </footer>
 
+  <!-- ===== MENU INFERIOR (dock) ===== -->
+  <nav id="floating-dock" class="dock" aria-label="Navegación principal">
+    <a href="#inicio" class="dock__link"><span class="dock__dot" aria-hidden="true"></span><span class="dock__label">Inicio</span></a>
+    <a href="#contratos" class="dock__link"><span class="dock__dot" aria-hidden="true"></span><span class="dock__label">Proyectos</span></a>
+    <a href="#expediente" class="dock__link"><span class="dock__dot" aria-hidden="true"></span><span class="dock__label">Expediente</span></a>
+    <a href="#implantes" class="dock__link"><span class="dock__dot" aria-hidden="true"></span><span class="dock__label">Implantes</span></a>
+    <a href="#canal" class="dock__link"><span class="dock__dot" aria-hidden="true"></span><span class="dock__label">Canal</span></a>
+
+    <span class="dock__divider" aria-hidden="true"></span>
+
+    <!-- theme.js alterna data-theme; el CSS muestra la luna o el sol según el modo -->
+    <button type="button" id="theme-toggle" class="dock__theme" aria-label="Cambiar entre modo oscuro y modo claro">
+      <svg class="icon-moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </nav>
+
+  <!-- Scripts al final: los datos primero, porque main.js los usa -->
   <script src="js/portfolio-data.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/main.js"></script>
 </body>
-
-<body>
-    
-<!-- Preloader de inicio tipo consola de programacion -->
-  <div id="boot-loader" class="boot-loader" aria-hidden="true">
-    <div class="boot-loader__panel">
-      <div class="boot-loader__header">
-        <span class="boot-loader__symbol">&lt;..&gt;</span>
-        <span class="boot-loader__tag">BOOT.SEQUENCE</span>
-      </div>
-
-      <div class="boot-loader__body">
-        <span class="boot-loader__prompt">&gt;_</span>
-        <p id="boot-loader-text" class="boot-loader__text">inicializando entorno...</p>
-        <span class="boot-loader__cursor"></span>
-      </div>
-
-      <div class="boot-loader__track">
-        <div id="boot-loader-bar" class="boot-loader__bar"></div>
-      </div>
-    </div>
-  </div>
 </html>
