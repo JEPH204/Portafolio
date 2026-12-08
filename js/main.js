@@ -41,7 +41,7 @@ function initBootLoader() {
   const lines = [
     "> estableciendo enlace...",
     "> verificando operador: JP-204",
-    `> cargando contratos [${PORTFOLIO_PROJECTS.length}] · implantes [${countSkills()}]`
+    `> cargando contratos [${PORTFOLIO_PROJECTS.length}] · cyberware [${countSkills()}]`
   ];
   lines.forEach((text, i) => {
     timers.push(setTimeout(() => {
