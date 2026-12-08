@@ -117,25 +117,8 @@ h1, h2, h3 {
   padding: 0.2rem 0.6rem;
   background-color: var(--highlight);
   color: var(--on-highlight);
-}
-
-/* Enlace de acción con color de acento */
-.link-accent {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--accent);
-}
-
-.link-accent:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  -webkit-box-decoration-break: clone;   /* si pasa a dos líneas, cada una lleva su propio bloque */
+  box-decoration-break: clone;
 }
 
 /* Respeta la preferencia de menos movimiento */

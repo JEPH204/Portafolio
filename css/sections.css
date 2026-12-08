@@ -26,11 +26,7 @@
 
 .hero__role {
   margin: 1.5rem 0 1.25rem;
-  font-family: var(--font-display);
-  font-weight: 600;
   font-size: 0.85rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .hero__text {
@@ -63,7 +59,7 @@
   overflow: hidden;
 }
 
-/* Foto: llena todo el marco; ya trae su color, así que sin filtro */
+/* Foto: llena todo el marco */
 .hero__avatar {
   position: absolute;
   inset: 0;
@@ -71,7 +67,6 @@
   height: 100%;
   object-fit: cover;
   object-position: center top;           /* la cara siempre arriba aunque el marco cambie */
-  filter: none;
 }
 
 /* Etiquetas sobre la foto ("Operador" y "Status") */
@@ -86,11 +81,7 @@
 
 .frame__label {
   top: 1rem;
-  font-family: var(--font-display);
-  font-weight: 600;
   font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--accent);
 }
 
@@ -114,23 +105,23 @@
 .hud-corner--top    { top: 10px;    border-top: 2px solid var(--accent); }
 .hud-corner--bottom { bottom: 10px; border-bottom: 2px solid var(--accent); }
 
-/* Nota de transparencia bajo el retrato */
-.hero__credit {
-  margin-top: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-soft);
-}
-
-/* ---------- Contratos (proyectos) ---------- */
-.projects {
+/* ---------- Contratos (proyectos): carrusel ---------- */
+/* Tres columnas: índice | visor | riel con flechas */
+.carousel {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 220px minmax(0, 1fr) 44px;
   gap: 1.25rem;
+  align-items: stretch;
 }
 
-.project--featured {
-  grid-column: 1 / -1;                   /* la destacada ocupa todo el ancho */
+/* Con un solo proyecto se ocultan índice y riel */
+.carousel--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.carousel--single .carousel__index,
+.carousel--single .carousel__rail {
+  display: none;
 }
 
 /* ---------- Expediente (sobre mí) ---------- */
@@ -289,8 +280,41 @@
     max-width: 360px;                    /* foto y nota juntas, sin ocupar todo el ancho */
   }
 
-  .project--featured .project__inner {
+  /* Carrusel: el índice pasa arriba como pestañas y la imagen queda sobre el texto */
+  .carousel {
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+
+  .carousel__index {
+    grid-column: 1 / -1;
+  }
+
+  .carousel__index-head,
+  .carousel__readout {
+    display: none;
+  }
+
+  .carousel__tabs {
+    flex-direction: row;
+    overflow-x: auto;                    /* si hay muchos proyectos, se desliza de lado */
+  }
+
+  .carousel__tab {
+    flex: 0 0 auto;
+  }
+
+  .carousel__tab:hover {
+    transform: none;
+  }
+
+  .carousel__slide {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .project__media {
+    aspect-ratio: 16 / 8;
   }
 }
 
@@ -300,14 +324,31 @@
 
   .status-tag__extra { display: none; }  /* deja solo "Disponible para contrato" */
 
-  .projects,
   .skills {
     grid-template-columns: 1fr;
   }
 
-  .project__inner,
-  .project--featured .project__inner {
+  .carousel {
+    gap: 0.75rem;
+  }
+
+  .carousel__slide {
+    gap: 1rem;
     padding: 1.25rem;
+  }
+
+  .project__media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .project__title {
+    font-size: 1.5rem;
+  }
+
+  .project__links .btn {
+    flex: 1;                             /* Demo y GitHub reparten el ancho */
+    padding: 0 0.75rem;
+    letter-spacing: 0.08em;              /* así "Demo pronto" cabe en una línea */
   }
 
   .hero__actions .btn,

@@ -2,13 +2,12 @@
 <html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <!-- viewport-fit=cover: permite respetar la zona segura del iPhone (barra inferior) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Juan Perdomo · Desarrollador Full-Stack</title>
-  <!-- Descripción que muestran Google y LinkedIn al compartir el enlace -->
-  <meta name="description" content="Juan Perdomo, ingeniero de sistemas y desarrollador Full-Stack en Bogotá. Proyectos, habilidades y contacto." />
+  <!-- Descripcion que muestran Google y LinkedIn al compartir el enlace -->
+  <meta name="description" content="Juan Perdomo, ingeniero de sistemas y desarrollador Full-Stack con soluciones de IA en Bogotá. Proyectos, habilidades y contacto." />
 
-  <!-- Aplica el tema guardado ANTES de pintar la página, para evitar el parpadeo oscuro→claro -->
+  <!-- Aplica el tema guardado ANTES de pintar la pagina, para evitar el parpadeo oscuro / claro -->
   <script>
     (function () {
       try {
@@ -18,12 +17,12 @@
     })();
   </script>
 
-  <!-- Fuentes: Chakra Petch (títulos), Barlow (texto), JetBrains Mono (datos técnicos y loader) -->
+  <!-- Fuentes: Chakra Petch (titulos), Barlow (texto), JetBrains Mono (datos tecnicos y loader) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
 
-  <!-- Estilos propios, del más general al más específico -->
+  <!-- Estilos -->
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/components.css" />
@@ -50,7 +49,7 @@
         <span class="brand__diamond" aria-hidden="true"></span>
         <span class="brand__name">JP<span class="brand__slash">//</span>Perdomo</span>
       </a>
-      <!-- El texto largo se oculta en móvil con CSS (.status-tag__extra) -->
+      <!-- El texto largo se oculta en movil con CSS (.status-tag__extra) -->
       <span class="status-tag">Disponible para contrato<span class="status-tag__extra"> · junior Full-Stack</span></span>
     </div>
   </header>
@@ -63,14 +62,15 @@
         <div class="hero__content">
           <p class="hero__id">ID JP-204 · BOGOTÁ 4.71°N 74.07°W · INGENIERÍA DE SISTEMAS</p>
           <h1 class="hero__title">Juan<br /><span class="text-accent">Perdomo</span></h1>
-          <p class="hero__role"><span class="marker">Desarrollador Full-Stack · enfoque backend</span></p>
+          <p class="hero__role"><span class="marker">Desarrollador&nbsp;Full-Stack&nbsp;Jr&nbsp;· Soluciones&nbsp;con&nbsp;IA</span></p>
           <p class="hero__text">
-            Construyo sistemas que resuelven problemas concretos: reservas que no se cruzan,
-            agendas que no se pierden. Abajo están los contratos que he cerrado y con qué los construí.
+            Construyo aplicaciones web completas, de la interfaz a la base de datos, y les sumo IA
+            cuando aporta de verdad. Abajo están mis contratos: qué problema resuelven y con qué los construí.
           </p>
           <div class="hero__actions">
             <a href="#contratos" class="btn btn--primary">Ver Proyectos ›</a>
-            <a href="assets/docs/CV_Juan_Perdomo.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Descargar CV</a>
+            <!-- download: descarga el PDF directamente en vez de abrirlo -->
+            <a href="assets/docs/CV_Juan_Perdomo.pdf" download="CV_Juan_Perdomo.pdf" class="btn btn--ghost">Descargar CV</a>
           </div>
         </div>
 
@@ -79,8 +79,7 @@
           <!-- .frame pinta el borde con esquinas cortadas; .frame__inner contiene la foto -->
           <figure class="hero__media frame">
             <div class="frame__inner">
-              <!-- width/height evitan que la página "salte" mientras carga la imagen.
-                   Ojo: GitHub Pages distingue mayúsculas, el nombre debe coincidir exacto -->
+              <!-- width/height evitan que la pagina "salte" mientras carga la imagen. -->
               <img src="assets/images/Yo.jpg" alt="Retrato de Juan Perdomo con estilo cyberpunk" class="hero__avatar" width="720" height="900" />
               <span class="frame__label">Operador</span>
               <span class="hud-corner hud-corner--top" aria-hidden="true"></span>
@@ -93,17 +92,46 @@
     </section>
 
     <!-- ===== 01 · CONTRATOS (proyectos) =====
-         Las tarjetas las genera main.js con los datos de portfolio-data.js -->
+         Carrusel vertical: main.js lo llena con los datos de portfolio-data.js -->
     <section id="contratos" class="section section--alt">
       <div class="container">
         <div class="section-head">
           <span class="section-head__num">01</span>
-          <h2 class="section-head__title">Proyectos completados</h2>
+          <h2 class="section-head__title">contratos completados</h2>
           <span class="section-head__line" aria-hidden="true"></span>
         </div>
         <p class="section-lead">Proyectos de Full-Stack, contados por el problema que resuelven y para quién.</p>
 
-        <div id="projects-grid" class="projects"></div>
+        <div id="projects-carousel" class="carousel" aria-roledescription="carrusel" aria-label="Proyectos">
+
+          <!-- Índice lateral: un botón por proyecto (main.js crea los botones) -->
+          <nav class="carousel__index" aria-label="Elegir proyecto">
+            <p class="carousel__index-head">// archivos_de_contrato</p>
+            <div id="carousel-tabs" class="carousel__tabs"></div>
+            <p class="carousel__readout">
+              &gt; modo: <b>auto</b><br />
+              &gt; pausa: mouse encima<br />
+              &gt; nav: rueda · ↑ ↓ · flechas
+            </p>
+          </nav>
+
+          <!-- Visor: usa el mismo marco cortado del retrato (.frame + .frame__inner).
+               tabindex="0" permite enfocarlo y moverse con las flechas del teclado -->
+          <div class="carousel__viewport frame">
+            <div class="carousel__screen frame__inner" tabindex="0">
+              <span class="carousel__beam" aria-hidden="true"></span>
+              <div id="carousel-track" class="carousel__track"></div>
+            </div>
+          </div>
+
+          <!-- Riel derecho: flechas, barra de progreso y contador -->
+          <div class="carousel__rail">
+            <button type="button" class="carousel__arrow" data-dir="up" aria-label="Proyecto anterior">▲</button>
+            <div id="carousel-bar" class="carousel__bar" aria-hidden="true"></div>
+            <button type="button" class="carousel__arrow" data-dir="down" aria-label="Proyecto siguiente">▼</button>
+            <p class="carousel__counter" aria-hidden="true"></p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -119,27 +147,28 @@
           <dl class="dossier">
             <div><dt>Clase</dt><dd>Ingeniero de Sistemas</dd></div>
             <div><dt>Origen</dt><dd>Bogotá, Colombia</dd></div>
-            <div><dt>Formación</dt><dd>Bootcamp Full-Stack · IA aplicada</dd></div>
-            <div><dt>Busca</dt><dd>Rol junior Backend / Full-Stack</dd></div>
+            <div><dt>Formación</dt><dd>Full-Stack Java · Generation</dd></div>
+            <div><dt>Busca</dt><dd>Rol Full-Stack Junior</dd></div>
+            <div><dt>Idiomas</dt><dd>Español · Inglés B2</dd></div>
             <div><dt>Offline</dt><dd>Videojuegos</dd></div>
           </dl>
         </div>
 
         <div class="about__body">
           <p class="about__intro">
-            Me gusta entender cómo funcionan los sistemas por dentro: qué pasa con un dato desde que
-            alguien llena un formulario hasta que queda guardado, y qué puede salir mal en el camino.
+            Me gusta entender una aplicación completa: desde lo que la persona ve y toca en pantalla
+            hasta dónde queda guardado cada dato, y qué puede salir mal en el camino.
           </p>
-          <!-- TODO: completa este párrafo con tu experiencia real -->
           <p class="about__text">
-            Por eso me inclino hacia el backend: modelar la base de datos, escribir las reglas que evitan
-            errores como una reserva duplicada y dejar el código claro para quien venga después.
+            En mi trabajo de grado lideré a Mia, un agente con IA (RAG con LangChain, GPT y Pinecone) que
+            bajó la respuesta a clientes de una tienda en línea de días a menos de 10 segundos. En el Banco
+            de Bogotá documenté arquitecturas de TI y automaticé procesos con Power Platform. Hoy fortalezco
+            Java y JavaScript en el bootcamp Full-Stack de Generation Colombia.
           </p>
           <div class="about__actions">
             <a href="assets/docs/CV_Juan_Perdomo.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Ver CV</a>
             <a href="https://github.com/JEPH204" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">GitHub ↗</a>
-            <!-- TODO: reemplaza por la URL de tu perfil de LinkedIn -->
-            <a href="https://www.linkedin.com/in/TU-PERFIL" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">LinkedIn ↗</a>
+            <a href="https://www.linkedin.com/in/juanestebanperdomo-hern%C3%A1ndez" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">LinkedIn ↗</a>
           </div>
         </div>
       </div>
@@ -154,7 +183,7 @@
           <h2 class="section-head__title">Implantes instalados</h2>
           <span class="section-head__line" aria-hidden="true"></span>
         </div>
-        <p class="section-lead">Cada tecnología con lo que hice con ella y dónde. Sin porcentajes: el código está en GitHub.</p>
+        <p class="section-lead">Las tecnologías y métodos con los que trabajo.</p>
 
         <div id="skills-container" class="skills"></div>
       </div>
@@ -165,14 +194,11 @@
       <div class="container contact__grid">
         <div>
           <p class="contact__kicker">04 // CANAL ABIERTO</p>
-          <h2 class="contact__title">¿Tienes un trabajo para mí?</h2>
-          <p class="section-lead">Busco un equipo donde construir backend en serio. Respondo en menos de dos días.</p>
-          <!-- TODO: pon tu correo real en el href y en el texto -->
-          <a href="mailto:tu-correo@dominio.com" class="contact__email">tu-correo@dominio.com</a>
+          <h2 class="contact__title">¿Tienes una misión para mí?</h2>
+          <p class="section-lead">Busco un rol junior Full-Stack en un equipo donde aportar del frontend al backend, con IA cuando sume, y seguir creciendo.</p>
         </div>
 
-        <!-- action: endpoint de Formspree (crea tu formulario gratis en formspree.io y pega tu ID).
-             main.js lo envía sin recargar la página y muestra el resultado en #form-status -->
+        <!-- Endpoint de Formspree, main.js lo envía sin recargar la pagina y muestra el resultado en #form-status (POR PROBAR) -->
         <form id="contact-form" class="contact__form frame" action="https://formspree.io/f/TU_ID" method="POST">
           <div class="frame__inner contact__fields">
             <div class="form-row">
@@ -185,9 +211,32 @@
                 <input type="email" name="correo" placeholder="maria@empresa.com" autocomplete="email" required />
               </label>
             </div>
+
+            <!-- Quién escribe: así sé de una vez si es una vacante o un proyecto.
+                 Son radios normales, el CSS los esconde y muestra los chips -->
+            <fieldset class="choice">
+              <legend class="field__label">¿Quién abre el canal?</legend>
+              <div class="choice__options">
+                <label class="choice__option">
+                  <input type="radio" name="estado" value="Reclutador/a" required />
+                  <span class="choice__chip">
+                    <span class="choice__diamond" aria-hidden="true"></span>
+                    <span class="choice__text">Soy reclutador/a<small>Tengo una vacante</small></span>
+                  </span>
+                </label>
+                <label class="choice__option">
+                  <input type="radio" name="estado" value="Proyecto" />
+                  <span class="choice__chip">
+                    <span class="choice__diamond" aria-hidden="true"></span>
+                    <span class="choice__text">Tengo un proyecto<small>Necesito que construyas algo</small></span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
             <label class="field">
               <span class="field__label">Mensaje</span>
-              <textarea name="mensaje" rows="4" placeholder="Tenemos una vacante junior backend…" required></textarea>
+              <textarea id="contact-message" name="mensaje" rows="4" placeholder="Tenemos una vacante junior Full-Stack" required></textarea>
             </label>
             <button type="submit" class="btn btn--cta">Abrir canal ›</button>
             <!-- aria-live: los lectores de pantalla anuncian el resultado del envío -->
@@ -224,7 +273,7 @@
     </button>
   </nav>
 
-  <!-- Scripts al final: los datos primero, porque main.js los usa -->
+  <!-- Scripts -->
   <script src="js/portfolio-data.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/navigation.js"></script>

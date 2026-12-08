@@ -21,6 +21,26 @@
   background-color: var(--panel);
 }
 
+/* Esquinas cortadas pequeñas, en diagonal opuesta (botones, chips y dock) */
+.btn,
+.choice__chip,
+.dock {
+  clip-path: polygon(
+    var(--cut-sm) 0, 100% 0, 100% calc(100% - var(--cut-sm)),
+    calc(100% - var(--cut-sm)) 100%, 0 100%, 0 var(--cut-sm)
+  );
+}
+
+/* ---------- Tipografía de etiqueta ----------
+   Chakra Petch en mayúsculas espaciadas. Cada clase pone su propio tamaño y color */
+.btn, .status-tag, .project__tag, .project__status, .story__label,
+.field__label, .dock__link, .hero__role, .frame__label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 /* ---------- Botones ---------- */
 .btn {
   display: inline-flex;
@@ -30,17 +50,9 @@
   min-height: 46px;                     /* área táctil cómoda */
   padding: 0 1.25rem;
   border: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
   font-size: 0.8rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  clip-path: polygon(                   /* esquinas cortadas en diagonal opuesta */
-    var(--cut-sm) 0, 100% 0, 100% calc(100% - var(--cut-sm)),
-    calc(100% - var(--cut-sm)) 100%, 0 100%, 0 var(--cut-sm)
-  );
   transition: filter 0.2s ease, transform 0.2s ease;
 }
 
@@ -100,70 +112,367 @@
 .status-tag {                            /* "Disponible para contrato" */
   padding: 0.35rem 0.75rem;
   border: 1px solid var(--signal);
-  font-family: var(--font-display);
-  font-weight: 600;
   font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--signal);
 }
 
-/* ---------- Tarjetas de proyecto ---------- */
-.project {
-  background-color: var(--panel);
-  border: 1px solid var(--border);
-}
-
-.project--featured {                     /* la destacada usa el marco cortado */
-  border: 0;
-}
-
-.project--wip {                          /* proyecto en curso: borde punteado */
-  border-style: dashed;
-  border-color: var(--signal);
-}
-
-.project__inner {
-  height: 100%;
-  padding: 1.75rem;
-}
-
-.project--featured .project__inner {     /* destacada: imagen + texto en dos columnas */
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 2.25rem;
-  align-items: start;
-  padding: 2rem;
-}
-
-.project__media {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
+/* ---------- Botón apagado ("Demo pronto") ---------- */
+.btn--off {
   background-color: var(--panel-2);
+  color: var(--text-soft);
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
-.project__media img {
+.btn--off:hover {                        /* no reacciona al pasar el mouse */
+  filter: none;
+  transform: none;
+}
+
+/* ---------- Carrusel de proyectos ----------
+   La distribución (columnas y pantallas pequeñas) está en sections.css */
+
+/* Índice lateral tipo terminal */
+.carousel__index,
+.carousel__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.carousel__index {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.carousel__index-head {
+  margin-bottom: 0.35rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.carousel__tab {                         /* botón "01 ParcheGol" */
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  align-items: center;
+  min-height: 44px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  background-color: var(--panel);
+  color: var(--text-soft);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.carousel__tab:hover {
+  color: var(--text);
+  transform: translateX(4px);
+}
+
+.carousel__tab[aria-current="true"] {    /* proyecto visible */
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.carousel__tab[aria-current="true"]::before { /* barra de neón a la izquierda */
+  content: "";
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: -1px;
+  width: 3px;
+  background-color: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.carousel__tab-num {
+  opacity: 0.7;
+}
+
+.carousel__tab-name {                    /* nombres largos terminan en "…" */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.carousel__readout {                     /* ayuda de controles abajo del índice */
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: 0.72rem;
+  line-height: 1.8;
+  color: var(--text-soft);
+}
+
+.carousel__readout b {
+  font-weight: 500;
+  color: var(--highlight);
+}
+
+/* Visor: dentro del marco cortado */
+.carousel__screen {
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel__screen::after {               /* lineas de escaneo encima de todo */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+}
+
+[data-theme="light"] .carousel__screen::after {
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.03) 0 1px, transparent 1px 3px);
+}
+
+.carousel__screen:focus-visible {
+  outline-offset: -4px;                  /* el contorno de foco queda dentro del marco cortado */
+}
+
+/* Todas los poryectos en la misma celda */
+.carousel__track {
+  display: grid;
+}
+
+.carousel__slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); /* imagen + texto */
+  gap: 2.25rem;
+  align-items: center;
+  padding: 2rem;
+  transform: translateY(100%);           /* por defecto espera abajo, fuera de vista */
+  visibility: hidden;                    /* oculta también para el teclado y lectores de pantalla */
+  transition: transform 0.75s cubic-bezier(0.77, 0, 0.18, 1), visibility 0s 0.75s;
+}
+
+.carousel__slide.is-above {              /* espera arriba (cuando se navega hacia atrás) */
+  transform: translateY(-100%);
+}
+
+.carousel__slide.is-active {             /* la visible, en el centro */
+  transform: none;
+  visibility: visible;
+  transition: transform 0.75s cubic-bezier(0.77, 0, 0.18, 1), visibility 0s;
+}
+
+.carousel__slide.no-anim {               /* main.js la usa para colocarla sin animar */
+  transition: none;
+}
+
+/* Contenido que aparece en cascada al entrar */
+.carousel__slide .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.carousel__slide.is-active .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.carousel__slide.is-active .project__meta     { transition-delay: 0.35s; }
+.carousel__slide.is-active .project__subtitle { transition-delay: 0.45s; }
+.carousel__slide.is-active .project__story    { transition-delay: 0.55s; }
+.carousel__slide.is-active .project__tech     { transition-delay: 0.65s; }
+.carousel__slide.is-active .project__links    { transition-delay: 0.75s; }
+
+/* Glitch del título al entrar: se separa en rojo y cian un instante */
+.carousel__slide.is-glitch .project__title {
+  animation: glitch 0.5s steps(2) 0.35s;
+}
+
+@keyframes glitch {
+  0%   { text-shadow: 3px 0 var(--signal), -3px 0 var(--accent); transform: translateX(2px); }
+  50%  { text-shadow: -3px 0 var(--signal), 3px 0 var(--accent); transform: translateX(-2px); clip-path: inset(10% 0 40% 0); }
+  100% { text-shadow: none; transform: none; clip-path: none; }
+}
+
+/* Línea de escáner que barre el visor al cambiar */
+.carousel__beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 2px;
+  background-color: var(--accent);
+  box-shadow: 0 0 18px 3px var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carousel__beam.is-down { animation: beam-down 0.75s cubic-bezier(0.77, 0, 0.18, 1); }
+.carousel__beam.is-up   { animation: beam-up 0.75s cubic-bezier(0.77, 0, 0.18, 1); }
+
+@keyframes beam-down { 0% { top: 0; opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes beam-up   { 0% { top: 100%; opacity: 1; } 90% { opacity: 1; } 100% { top: 0; opacity: 0; } }
+
+/* Riel derecho: flechas, barra segmentada y contador */
+.carousel__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.carousel__arrow,
+.dock__theme {                           /* botones cuadrados de 44px (flechas y tema) */
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.carousel__arrow {
+  border: 1px solid var(--border);
+  background-color: var(--panel);
+  color: var(--accent);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.carousel__arrow:hover {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+.carousel__bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 6px;
+  min-height: 80px;
+}
+
+.carousel__seg {                         /* un segmento por proyecto */
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background-color: var(--border);
+}
+
+.carousel__seg.is-done {                 /* proyectos ya vistos */
+  background-color: var(--accent);
+  opacity: 0.45;
+}
+
+.carousel__seg-fill {                    /* se llena mientras se muestra el proyecto */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  background-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.carousel__seg.is-running .carousel__seg-fill {
+  animation: carousel-fill var(--autoplay, 6s) linear forwards;
+}
+
+.carousel__seg.is-current:not(.is-running) .carousel__seg-fill {
+  height: 100%;                          /* sin cambio automático: segmento lleno y quieto */
+}
+
+/* Pausa: mouse encima, foco dentro o sección fuera de pantalla */
+.carousel:hover .carousel__seg-fill,
+.carousel:focus-within .carousel__seg-fill,
+.carousel.is-paused .carousel__seg-fill {
+  animation-play-state: paused;
+}
+
+@keyframes carousel-fill {
+  to { height: 100%; }
+}
+
+.carousel__counter {                     /* "01 / 02" en vertical */
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--text-soft);
+  writing-mode: vertical-rl;
+}
+
+.carousel__counter b {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* ---------- Contenido de cada proyecto ---------- */
+.project__media {                        /* recuadro de la captura con esquinas de visor */
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  background-color: var(--panel-2);
+  background-image:                      /* cuadrícula de fondo */
+    linear-gradient(rgba(127, 140, 160, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 140, 160, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.project__media::before,
+.project__media::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--accent);
+}
+
+.project__media::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+.project__media::after  { right: 8px; bottom: 8px; border-left: 0; border-top: 0; }
+
+.project__media img {                    /* la captura tapa el recuadro de visor */
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.project__media-ph {                     /* texto del recuadro cuando no hay imagen */
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.8;
+  text-align: center;
+  color: var(--text-soft);
+}
+
+.project__media-ph b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
 }
 
 .project__meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
   margin-bottom: 0.4rem;
 }
 
 .project__tag,
 .project__status,
 .story__label {
-  font-family: var(--font-display);
-  font-weight: 600;
   font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .project__tag          { color: var(--text-soft); }
@@ -171,26 +480,24 @@
 .project__status--wip  { color: var(--signal); }
 
 .project__title {
-  font-size: 1.6rem;
+  font-size: 2rem;
+  line-height: 1.1;
   margin-bottom: 0.35rem;
 }
 
-.project--featured .project__title {
-  font-size: 2.1rem;
-}
-
 .project__subtitle {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
   font-size: 1.05rem;
   font-weight: 500;
+  color: var(--text-soft);
 }
 
-/* Problema y solución lado a lado */
+/* Problema y solución: lado a lado si tinee espacio, uno debajo del otro si no */
 .project__story {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.25rem;
-  margin-bottom: 1.25rem;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
 }
 
 .story {
@@ -213,33 +520,71 @@
 .story p {
   font-size: 0.95rem;
   line-height: 1.55;
-  color: var(--text-soft);
+  color: var(--text);
 }
 
-.project__footer {
+/* Tecnologías como etiquetas (en los proyectos y en las tarjetas de habilidades) */
+.tag-list {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: 0.4rem;
+  list-style: none;
 }
 
 .project__tech {
+  margin-bottom: 1.25rem;
+}
+
+.tag-list li {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--text-soft);
 }
 
-.project__links {
+.project__links {                        /* botones Demo y GitHub */
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.project__links .btn svg {
+  flex-shrink: 0;
 }
 
 /* ---------- Tarjetas de habilidades ---------- */
 .skill-group {
+  position: relative;                    /* para ubicar las esquinas de visor */
   padding: 1.5rem 1.6rem;
   background-color: var(--panel);
   border: 1px solid var(--border);
+  transition: border-color 0.25s ease;
+}
+
+/* Esquinas de visor: aparecen al pasar el mouse */
+.skill-group::before,
+.skill-group::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--accent);
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.skill-group::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; transform: translate(6px, 6px); }
+.skill-group::after  { right: 8px; bottom: 8px; border-left: 0; border-top: 0; transform: translate(-6px, -6px); }
+
+.skill-group:hover {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+.skill-group:hover::before,
+.skill-group:hover::after {
+  opacity: 1;
+  transform: none;
 }
 
 .skill-group__head {
@@ -257,39 +602,60 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--text-soft);
+  transition: color 0.25s ease;
 }
 
-.skill-list {
-  list-style: none;
+.skill-group:hover .skill-group__slot {
+  color: var(--accent);
 }
 
-.skill {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 0.75rem 0;
-  border-top: 1px solid var(--border);
+.skill-group:hover .skill-group__slot::after {
+  content: " · ACTIVO";
 }
 
-.skill__name {
-  font-weight: 500;
+/* Chip de habilidad: glitch RGB al pasar el mouse */
+.skill-chip {
+  position: relative;
+  overflow: hidden;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.skill__use {
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--text-soft);
+.skill-chip::after {                     /* línea roja abajo */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--signal);
+  box-shadow: 0 0 8px var(--signal);
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 
-.skill__where {                          /* etiqueta "dónde lo usé" */
-  flex-shrink: 0;
-  padding: 0.15rem 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  white-space: nowrap;
-  color: var(--tag-text);
-  background-color: var(--tag-bg);
+.skill-chip:hover {
+  border-color: var(--signal);
+  color: var(--text);
+  text-shadow: 1px 0 var(--signal), -1px 0 var(--accent);
+  animation: chip-glitch 0.35s steps(2);  /* una sola sacudida al entrar */
+}
+
+.skill-chip:hover::after {
+  opacity: 1;
+}
+
+@keyframes chip-glitch {
+  0%   { transform: translate(0); text-shadow: 2px 0 var(--signal), -2px 0 var(--accent); }
+  33%  { transform: translate(-2px, 1px); clip-path: inset(0 0 45% 0); }
+  66%  { transform: translate(2px, -1px); clip-path: inset(45% 0 0 0); }
+  100% { transform: translate(0); clip-path: none; }
+}
+
+/* Sin sacudida para quien pidió menos movimiento; el color y la línea se quedan */
+@media (prefers-reduced-motion: reduce) {
+  .skill-chip:hover {
+    animation: none;
+  }
 }
 
 /* ---------- Formulario ---------- */
@@ -300,11 +666,7 @@
 }
 
 .field__label {
-  font-family: var(--font-display);
-  font-weight: 600;
   font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--text-soft);
 }
 
@@ -329,6 +691,113 @@
   border-color: var(--accent);
 }
 
+/* Selector "¿Quién abre el canal?" */
+.choice {
+  border: 0;
+}
+
+.choice legend {
+  margin-bottom: 0.45rem;
+  padding: 0;
+}
+
+.choice__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.choice__option {
+  position: relative;
+  cursor: pointer;
+}
+
+.choice__option input {                  /* el radio sigue ahí (teclado, lectores), solo que invisible */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* El chip: el fondo hace de borde y el ::before pinta el interior 1px más adentro */
+.choice__chip {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 52px;
+  padding: 0.65rem 1rem;
+  background-color: var(--border);
+  color: var(--text-soft);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.choice__chip::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background-color: var(--bg);
+  clip-path: inherit;
+}
+
+.choice__diamond {                       /* el mismo rombo de la firma, pero vacío */
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.choice__text small {                    /* la aclaración de abajo */
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.68rem;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.8;
+}
+
+.choice__option:hover .choice__chip {
+  color: var(--text);
+}
+
+/* Elegido: borde neón y rombo encendido */
+.choice__option input:checked + .choice__chip {
+  background-color: var(--accent);
+  color: var(--accent);
+}
+
+.choice__option input:checked + .choice__chip .choice__text {
+  color: var(--text);
+}
+
+.choice__option input:checked + .choice__chip .choice__diamond {
+  background-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.choice__option:has(input:focus-visible) {   /* en el label: el chip recorta su propio contorno */
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* En celular van una debajo de la otra */
+@media (max-width: 560px) {
+  .choice__options {
+    grid-template-columns: 1fr;
+  }
+}
+
 .form-status {
   min-height: 1.4em;
   font-size: 0.9rem;
@@ -349,10 +818,6 @@
   gap: 2px;
   padding: 5px;
   background-color: var(--panel-2);
-  clip-path: polygon(
-    var(--cut-sm) 0, 100% 0, 100% calc(100% - var(--cut-sm)),
-    calc(100% - var(--cut-sm)) 100%, 0 100%, 0 var(--cut-sm)
-  );
 }
 
 .dock__link {
@@ -361,11 +826,7 @@
   gap: 0.5rem;
   min-height: 44px;
   padding: 0 1rem;
-  font-family: var(--font-display);
-  font-weight: 600;
   font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
   color: var(--text-soft);
@@ -397,10 +858,6 @@
 }
 
 .dock__theme {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
   border: 0;
   background: transparent;
   color: var(--theme-icon);

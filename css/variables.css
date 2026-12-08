@@ -28,8 +28,6 @@
   --cta-bg: #ff3b5c;          /* botón de contacto */
   --cta-text: #2b0710;
   --frame-accent: #3df2dc;    /* borde del marco del retrato */
-  --tag-text: #f2e94e;        /* etiqueta "dónde lo usé" */
-  --tag-bg: rgba(242, 233, 78, 0.1);
   --theme-icon: #f2e94e;      /* color de la luna/sol */
 
   /* Animación de entrada: siempre oscura, en ambos modos */
@@ -60,7 +58,5 @@
   --cta-bg: #b3124f;
   --cta-text: #ffffff;
   --frame-accent: #121318;
-  --tag-text: #b3124f;
-  --tag-bg: rgba(179, 18, 79, 0.08);
   --theme-icon: #b3124f;
 }
